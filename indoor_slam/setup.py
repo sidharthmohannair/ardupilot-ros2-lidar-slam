@@ -12,6 +12,7 @@ setup(
         ('share/' + name, ['package.xml']),
         ('share/' + name + '/launch', glob('launch/*')),
         ('share/' + name + '/config', glob('config/*')),
+        ('share/' + name + '/rviz', glob('rviz/*')),
         ('share/' + name + '/worlds', glob('worlds/*')),
         ('share/' + name + '/models/iris_lidar', glob('models/iris_lidar/*')),
     ],

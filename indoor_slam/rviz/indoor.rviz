@@ -1,0 +1,75 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map from Cartographer
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Depth: 1
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Update Topic:
+        Value: /map_updates
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Path of the drone
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /trajectory_node_list
+        Depth: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Lidar now
+      Enabled: true
+      Value: true
+      Style: Flat Squares
+      Size (m): 0.12
+      Color Transformer: FlatColor
+      Color: 220; 40; 40
+      Decay Time: 0
+      Topic:
+        Value: /flat_scan
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Axes
+      Name: Drone
+      Enabled: true
+      Value: true
+      Length: 0.8
+      Radius: 0.12
+      Reference Frame: base_link
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: From above
+      Angle: 0
+      Scale: 29
+      X: 11
+      Y: 0
+      Target Frame: map
+Window Geometry:
+  Width: 1200
+  Height: 760

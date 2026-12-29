@@ -99,6 +99,29 @@ The flight prints (times removed, some lines left out):
 
 **Start all four terminals again for every flight.** SLAM begins its map at the place where the drone stands.
 
+## Watch the map grow
+
+In terminal 3, use this command in place of the other one. It also opens RViz:
+
+<!-- launch_rviz -->
+```bash
+source ~/indoor_ws/install/setup.bash
+ros2 launch indoor_slam indoor.launch.py rviz:=true
+```
+
+![RViz during a flight: at first only one room is on the map, at the end all four rooms](docs/images/rviz_map.png)
+
+| In RViz | Meaning |
+|---|---|
+| Black | Walls that Cartographer has found |
+| White | Empty space |
+| Grey-green | Not seen yet |
+| Red points | What the lidar sees now |
+| Purple line | The path of the drone, according to SLAM |
+| Small red and green cross | The drone. Red points forward, green points left |
+
+This is Cartographer's own map, with squares of 5 cm. `fly_indoor` keeps a second, simpler map with squares of 25 cm to find the way. RViz is only for looking: the flight does not need it.
+
 ## Try another goal
 
 ```bash
