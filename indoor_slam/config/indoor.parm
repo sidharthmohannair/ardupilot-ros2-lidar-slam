@@ -1,0 +1,26 @@
+# Loaded after ArduPilot's gazebo-iris.parm
+
+# No GPS and no compass: neither works well inside a building
+GPS_TYPE        0
+SIM_GPS_DISABLE 1
+COMPASS_ENABLE  0
+
+# Position and heading come from the lidar SLAM, height from the barometer
+VISO_TYPE       1
+EK3_SRC1_POSXY  6
+EK3_SRC1_VELXY  0
+EK3_SRC1_VELZ   0
+EK3_SRC1_POSZ   1
+EK3_SRC1_YAW    6
+
+# Our planner keeps the distance. ArduPilot must not stop the drone in a doorway
+AVOID_ENABLE    0
+
+# If MAVROS stops, land after 3 seconds.
+# ArduPilot must watch MAVROS (system 1) for this, not MAVProxy (255)
+FS_GCS_ENABLE   5
+FS_GCS_TIMEOUT  3
+SYSID_MYGCS     1
+
+# Precision landing is not used here
+PLND_ENABLED    0
