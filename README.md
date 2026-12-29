@@ -136,6 +136,16 @@ ros2 run indoor_slam fly_indoor --ros-args -p forward:=9.0 -p left:=5.0
 
 ---
 
+## Why it needs all these parts
+
+| Problem | What we use |
+|---|---|
+| There is no GPS inside a building | A lidar and Cartographer, which find the position from the walls |
+| The lidar tilts with the drone, so walls seem too far away | `flat_scan` corrects every scan |
+| The drone sees walls, but does not know which way to go | A map and the A* search in `fly_indoor` |
+| SLAM can get lost, and then the position is wrong | Two checks that land the drone |
+| A program can crash during the flight | `land_if_silent` lands the drone |
+
 ## How it works
 
 ![Block diagram: the lidar scan goes through flat_scan to Cartographer, and its position goes through MAVROS to ArduPilot in place of GPS](docs/images/block_diagram.svg)
@@ -145,8 +155,22 @@ Green boxes are the programs in this repo.
 1. `flat_scan` removes the drone's tilt from the lidar scan. A tilted drone sees the walls too far away, and sometimes the ground.
 2. **Cartographer** compares every scan with the map so far. If a wall was 5 m away and is now 4 m away, the drone has moved 1 m.
 3. `slam_to_ardupilot` sends this position to ArduPilot, which uses it in place of GPS. The height comes from the barometer.
-4. `fly_indoor` keeps its own simple map of small squares, finds the way with A* twice per second and tells ArduPilot how fast to fly.
+4. `fly_indoor` keeps its own simple map of small squares, finds the way with [A*](#how-it-finds-the-way) twice per second and tells ArduPilot how fast to fly.
 5. `land_if_silent` lands the drone if `fly_indoor` stops working.
+
+### How it finds the way
+
+**The problem:** flying straight to the goal ends at a wall. Turning away from every wall is not enough either: in a dead end, the drone can turn back and forth and never get out.
+
+**The solution:** look for the whole way on the map first, then fly it. `grid_map.py` does this with **A\*** (say "A star"), a search method that is also used in games and navigation:
+
+1. Start at the drone's square and look at the squares around it.
+2. For each one, add two numbers: the cost to get there, and the straight distance that is still left to the goal.
+3. Always continue from the square with the lowest sum. So the search goes towards the goal first, and turns to other ways only when it must.
+4. Squares near a wall cost up to 4 times more, so the drone stays in the open when it can. Squares too close to a wall are not allowed.
+5. When it reaches the goal, follow the squares back. That is the way.
+
+The drone does not know the building at the start, so it treats unknown squares as empty. When it sees a new wall in its way, the next search finds another way.
 
 ### The setting that made it work
 

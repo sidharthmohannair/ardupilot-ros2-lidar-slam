@@ -3,6 +3,7 @@
 ## 2026-12-29, RViz view
 
 - `rviz:=true` opens RViz and shows Cartographer's map while the drone builds it
+- README: why each part is needed, and how the A* search finds the way
 
 ## 2026-12-29
 
